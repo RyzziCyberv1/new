@@ -1,0 +1,3548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport untuk responsif di semua device -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <!-- Mobile Specific Meta -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4299e1">
+    <title>Tecno Ryz Pemasaran</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === VARIABLES & RESET === */
+        :root {
+            --primary: #2d3748;
+            --primary-dark: #1a202c;
+            --secondary: #4a5568;
+            --accent: #4299e1;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --success: #38b2ac;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --glass: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --card-bg: #ffffff;
+            --input-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --admin: #f6ad55;
+            --moderator: #9f7aea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            height: 100%;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        /* === ANIMASI SEDERHANA === */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* === BODY & MAIN LAYOUT === */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            body {
+                cursor: pointer;
+            }
+            
+            .btn, input, textarea, select {
+                min-height: 44px; /* Minimum touch target size */
+            }
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(66, 153, 225, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(56, 178, 172, 0.05) 0%, transparent 20%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* === LOGIN CONTAINER - RESPONSIVE === */
+        .login-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 550px;
+            animation: fadeIn 0.6s ease-out;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: -webkit-fill-available; /* For mobile browsers */
+        }
+
+        .login-card {
+            background: var(--glass);
+            border-radius: 16px;
+            padding: clamp(30px, 5vw, 50px) clamp(25px, 4vw, 45px);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            animation: scaleIn 0.4s ease-out;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Subtle Border Effect */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            border-radius: 16px 16px 0 0;
+        }
+
+        /* === HEADER STYLES === */
+        .logo-header {
+            text-align: center;
+            margin-bottom: clamp(30px, 5vw, 40px);
+            position: relative;
+        }
+
+        .logo-icon {
+            width: clamp(60px, 15vw, 85px);
+            height: clamp(60px, 15vw, 85px);
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto clamp(15px, 3vw, 25px);
+            color: white;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            box-shadow: 0 8px 25px rgba(66, 153, 225, 0.2);
+        }
+
+        .system-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .system-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--secondary);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* === FORM STYLES === */
+        .form-group {
+            margin-bottom: clamp(20px, 4vw, 30px);
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            transition: all 0.3s ease;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: clamp(12px, 3vw, 16px) clamp(15px, 4vw, 25px) clamp(12px, 3vw, 16px) clamp(45px, 8vw, 55px);
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            color: var(--dark);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-control::placeholder {
+            color: #a0aec0;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: clamp(15px, 3vw, 20px);
+            top: 50%;
+            transform: translateY(-50%);
+            color: #718096;
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            transition: color 0.3s ease;
+            pointer-events: none;
+        }
+
+        .form-control:focus + .input-icon {
+            color: var(--accent);
+        }
+
+        /* === BUTTON STYLES === */
+        .btn {
+            padding: clamp(14px, 3vw, 18px);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 44px; /* Minimum touch target */
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #3182ce);
+            color: white;
+            box-shadow: 0 5px 20px rgba(66, 153, 225, 0.3);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(66, 153, 225, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--admin), #dd6b20);
+            color: white;
+            box-shadow: 0 5px 20px rgba(246, 173, 85, 0.3);
+            border: none;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(246, 173, 85, 0.4);
+        }
+
+        .btn-moderator {
+            background: linear-gradient(135deg, var(--moderator), #805ad5);
+            color: white;
+            box-shadow: 0 5px 20px rgba(159, 122, 234, 0.3);
+            border: none;
+        }
+
+        .btn-moderator:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(159, 122, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2c9c94);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(56, 178, 172, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 178, 172, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #dd6b20);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(237, 137, 54, 0.3);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(237, 137, 54, 0.4);
+        }
+
+        /* === LINK STYLES === */
+        .forgot-link {
+            display: block;
+            text-align: center;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 6px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .forgot-link:hover {
+            color: #3182ce;
+            background: rgba(66, 153, 225, 0.05);
+        }
+
+        /* === ERROR MESSAGES === */
+        .error-message {
+            background: rgba(245, 101, 101, 0.08);
+            color: var(--danger);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            border: 1px solid rgba(245, 101, 101, 0.2);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* === LOADING SPINNER === */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(66, 153, 225, 0.1);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* === SECURITY BADGE === */
+        .security-badge {
+            position: absolute;
+            top: clamp(15px, 3vw, 25px);
+            right: clamp(15px, 3vw, 25px);
+            background: rgba(56, 178, 172, 0.08);
+            border: 1px solid rgba(56, 178, 172, 0.2);
+            border-radius: 25px;
+            padding: 8px 15px;
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* === FORM SWITCH ANIMATION === */
+        .form-switch {
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* === RESPONSIVE DESIGN - MEDIA QUERIES === */
+        
+        /* Desktop/Laptop */
+        @media (min-width: 1200px) {
+            .login-wrapper {
+                max-width: 600px;
+            }
+            
+            .dashboard-wrapper, .admin-dashboard-wrapper, .moderator-dashboard-wrapper {
+                max-width: 1200px;
+                margin: 30px auto;
+                padding: 40px;
+            }
+            
+            .stat-card {
+                padding: 30px;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+
+        /* Tablet Landscape / Small Desktop */
+        @media (max-width: 1199px) and (min-width: 992px) {
+            .login-wrapper {
+                max-width: 550px;
+            }
+            
+            .dashboard-wrapper, .admin-dashboard-wrapper, .moderator-dashboard-wrapper {
+                max-width: 1000px;
+                margin: 25px auto;
+                padding: 35px;
+            }
+            
+            .targets-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+        }
+
+        /* Tablet Portrait */
+        @media (max-width: 991px) and (min-width: 768px) {
+            .login-wrapper {
+                max-width: 500px;
+                padding: 15px;
+            }
+            
+            .login-card {
+                padding: 40px 35px;
+            }
+            
+            .dashboard-wrapper, .admin-dashboard-wrapper, .moderator-dashboard-wrapper {
+                max-width: 95%;
+                margin: 20px auto;
+                padding: 30px;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+            
+            .targets-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .users-table th, 
+            .users-table td,
+            .history-table th,
+            .history-table td {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Large Mobile */
+        @media (max-width: 767px) and (min-width: 576px) {
+            .login-wrapper {
+                max-width: 90%;
+                padding: 10px;
+            }
+            
+            .login-card {
+                padding: 35px 30px;
+            }
+            
+            .dashboard-wrapper, .admin-dashboard-wrapper, .moderator-dashboard-wrapper {
+                max-width: 95%;
+                margin: 15px auto;
+                padding: 25px;
+            }
+            
+            .dashboard-title {
+                font-size: 1.6rem;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .targets-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+                gap: 8px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+            }
+            
+            .users-table th, 
+            .users-table td,
+            .history-table th,
+            .history-table td {
+                padding: 8px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .notification-panel {
+                width: 300px;
+                max-height: 400px;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 575px) {
+            .login-wrapper {
+                max-width: 95%;
+                padding: 10px;
+            }
+            
+            .login-card {
+                padding: 30px 25px;
+            }
+            
+            .dashboard-wrapper, .admin-dashboard-wrapper, .moderator-dashboard-wrapper {
+                max-width: 98%;
+                margin: 10px auto;
+                padding: 20px;
+                border-radius: 12px;
+            }
+            
+            .dashboard-header {
+                margin-bottom: 25px;
+                padding-bottom: 15px;
+            }
+            
+            .dashboard-title {
+                font-size: 1.4rem;
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .dashboard-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .dashboard-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .stat-card {
+                padding: 12px;
+                margin: 5px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            
+            .stat-label {
+                font-size: 0.8rem;
+            }
+            
+            .targets-section {
+                padding: 15px;
+            }
+            
+            .targets-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            
+            .form-check {
+                padding: 6px 8px;
+            }
+            
+            .form-check-label {
+                font-size: 0.85rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 20px;
+                padding-top: 15px;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+                font-size: 0.95rem;
+            }
+            
+            /* Table responsive for mobile */
+            .users-table-container, 
+            .history-table-container {
+                margin-bottom: 20px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .users-table, .history-table {
+                min-width: 600px; /* Force horizontal scroll on very small screens */
+            }
+            
+            .users-table th, 
+            .users-table td,
+            .history-table th,
+            .history-table td {
+                padding: 6px 8px;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+            
+            .quick-login-btn, .delete-user-btn {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .badge {
+                padding: 3px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .notification-panel {
+                width: 280px;
+                max-height: 350px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .notification-badge {
+                top: 15px;
+                right: 15px;
+                width: 22px;
+                height: 22px;
+                font-size: 0.7rem;
+            }
+            
+            .create-user-form, .message-form {
+                padding: 15px;
+            }
+            
+            #preview {
+                padding: 15px;
+                margin-top: 20px;
+            }
+            
+            #preview h4 {
+                font-size: 1.1rem;
+                margin-bottom: 15px;
+            }
+            
+            #preview p {
+                font-size: 0.9rem;
+                margin-bottom: 8px;
+            }
+        }
+
+        /* Very Small Mobile (iPhone SE, etc) */
+        @media (max-width: 374px) {
+            .login-card {
+                padding: 25px 20px;
+            }
+            
+            .system-title {
+                font-size: 1.3rem;
+            }
+            
+            .system-subtitle {
+                font-size: 0.85rem;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .form-control {
+                padding: 10px 12px 10px 40px;
+                font-size: 0.95rem;
+            }
+            
+            .input-icon {
+                left: 12px;
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+            
+            .dashboard-wrapper, .admin-dashboard-wrapper, .moderator-dashboard-wrapper {
+                padding: 15px;
+            }
+            
+            .dashboard-title {
+                font-size: 1.2rem;
+            }
+            
+            .row {
+                margin: -5px;
+            }
+            
+            .col-md-4, .col-md-6 {
+                padding: 5px;
+            }
+            
+            .admin-panel, .moderator-panel {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Landscape Mode */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .login-wrapper {
+                min-height: auto;
+                padding: 10px 0;
+            }
+            
+            .login-card {
+                padding: 20px;
+            }
+            
+            .logo-header {
+                margin-bottom: 20px;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+            
+            .system-title {
+                font-size: 1.3rem;
+                margin-bottom: 5px;
+            }
+            
+            .system-subtitle {
+                font-size: 0.85rem;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+            
+            .form-control {
+                padding: 10px 15px 10px 40px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* High DPI Screens (Retina) */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .logo-icon, .dashboard-icon, .admin-dashboard-icon, .moderator-dashboard-icon {
+                box-shadow: 0 4px 20px rgba(66, 153, 225, 0.15);
+            }
+            
+            .btn {
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --dark: #f7fafc;
+                --light: #1a202c;
+                --glass: rgba(26, 32, 44, 0.95);
+                --card-bg: #2d3748;
+                --input-bg: #4a5568;
+                --border-color: #718096;
+                --secondary: #cbd5e0;
+            }
+            
+            body {
+                background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+                color: #f7fafc;
+            }
+            
+            .form-control {
+                background: var(--input-bg);
+                border-color: var(--border-color);
+                color: #f7fafc;
+            }
+            
+            .form-control::placeholder {
+                color: #a0aec0;
+            }
+            
+            .btn-secondary {
+                background: var(--card-bg);
+                color: #f7fafc;
+                border-color: var(--border-color);
+            }
+            
+            .stat-card, .create-user-form, .message-form {
+                background: var(--card-bg);
+                border-color: var(--border-color);
+            }
+            
+            #preview {
+                background: var(--input-bg);
+                border-color: var(--border-color);
+            }
+            
+            .notification-panel {
+                background: var(--card-bg);
+                border-color: var(--border-color);
+                color: #f7fafc;
+            }
+        }
+
+        /* === DASHBOARD CONTAINER === */
+        #dashboard, #adminDashboard, #moderatorDashboard {
+            display: none;
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            animation: fadeIn 0.6s ease-out;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            width: 100%;
+        }
+
+        .dashboard-wrapper {
+            background: var(--glass);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .dashboard-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            border-radius: 16px 16px 0 0;
+        }
+
+        .admin-dashboard-wrapper::before {
+            background: linear-gradient(90deg, var(--admin), var(--warning));
+        }
+
+        .moderator-dashboard-wrapper::before {
+            background: linear-gradient(90deg, var(--moderator), var(--accent));
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .dashboard-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(66, 153, 225, 0.2);
+        }
+
+        .admin-dashboard-icon {
+            background: linear-gradient(135deg, var(--admin), var(--warning));
+        }
+
+        .moderator-dashboard-icon {
+            background: linear-gradient(135deg, var(--moderator), var(--accent));
+        }
+
+        /* === DASHBOARD FORM STYLES === */
+        .dashboard-form {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .dashboard-form .form-label {
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .dashboard-form .form-control {
+            background: var(--input-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-form .form-control:focus {
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .dashboard-form textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* === CHECKBOX STYLES === */
+        .targets-section {
+            background: var(--input-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .targets-section h5 {
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .form-check:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .form-check-label {
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* === PREVIEW SECTION === */
+        #preview {
+            margin-top: 30px;
+            border: 2px solid var(--border-color);
+            padding: 25px;
+            background: var(--input-bg);
+            border-radius: 12px;
+            color: var(--dark);
+            animation: fadeIn 0.4s ease;
+        }
+
+        #preview h4 {
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        #preview p {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        #preview strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        #preview img, #preview video {
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid var(--border-color);
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* === ACTION BUTTONS === */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #e53e3e);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(245, 101, 101, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 101, 101, 0.4);
+        }
+
+        /* === FOOTER === */
+        .form-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: #3182ce;
+            text-decoration: underline;
+        }
+
+        .dashboard-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .dashboard-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .dashboard-footer a:hover {
+            color: #3182ce;
+            text-decoration: underline;
+        }
+
+        /* === ADMIN SPECIFIC STYLES === */
+        .admin-panel, .moderator-panel {
+            background: rgba(246, 173, 85, 0.05);
+            border: 2px solid rgba(246, 173, 85, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .moderator-panel {
+            background: rgba(159, 122, 234, 0.05);
+            border: 2px solid rgba(159, 122, 234, 0.1);
+        }
+
+        .admin-panel h3, .moderator-panel h3 {
+            color: var(--admin);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .moderator-panel h3 {
+            color: var(--moderator);
+        }
+
+        .users-table-container, .history-table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .users-table, .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .users-table th, .history-table th {
+            background: var(--admin);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .history-table th {
+            background: var(--moderator);
+        }
+
+        .users-table td, .history-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .users-table tr:hover, .history-table tr:hover {
+            background: rgba(246, 173, 85, 0.05);
+        }
+
+        .history-table tr:hover {
+            background: rgba(159, 122, 234, 0.05);
+        }
+
+        .quick-login-btn {
+            background: linear-gradient(135deg, var(--success), #2c9c94);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 32px;
+        }
+
+        .quick-login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(56, 178, 172, 0.3);
+        }
+
+        .delete-user-btn {
+            background: linear-gradient(135deg, var(--danger), #e53e3e);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 32px;
+        }
+
+        .delete-user-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(245, 101, 101, 0.3);
+        }
+
+        .create-user-form, .message-form {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .message-form {
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--admin);
+            margin-bottom: 10px;
+        }
+
+        .moderator-stat {
+            color: var(--moderator);
+        }
+
+        .stat-label {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* === NOTIFICATION STYLES === */
+        .notification-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            touch-action: manipulation;
+        }
+
+        .notification-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            max-height: 500px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border-color);
+            z-index: 999;
+            display: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .notification-header {
+            background: var(--admin);
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-content {
+            padding: 15px;
+        }
+
+        .notification-item {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeIn 0.3s ease;
+            cursor: pointer;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        /* === MESSAGE STYLES === */
+        .message-bubble {
+            background: var(--accent);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin: 10px 0;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message-admin {
+            background: var(--admin);
+        }
+
+        .message-username {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* === CUSTOM SCROLLBAR === */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+
+        /* === UTILITY CLASSES === */
+        .mt-3 { margin-top: 1rem; }
+        .mt-4 { margin-top: 1.5rem; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .d-block { display: block; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .text-center { text-align: center; }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -10px;
+        }
+        .col-md-4, .col-md-6 {
+            padding: 10px;
+            flex: 0 0 auto;
+        }
+        
+        /* Responsive Grid System */
+        @media (min-width: 768px) {
+            .col-md-4 { width: 33.333%; }
+            .col-md-6 { width: 50%; }
+        }
+        
+        @media (max-width: 767px) {
+            .row {
+                margin: -5px;
+            }
+            
+            .col-md-4, .col-md-6 {
+                padding: 5px;
+                width: 100%;
+            }
+        }
+
+        /* === BADGE STYLES === */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .bg-primary { background: var(--accent); color: white; }
+        .bg-danger { background: var(--danger); color: white; }
+        .bg-admin { background: var(--admin); color: white; }
+        .bg-moderator { background: var(--moderator); color: white; }
+
+        /* === HOME CONTAINER === */
+        #home { 
+            display: block; 
+            width: 100%;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+        }
+
+        /* === FORM TOGGLE === */
+        #loginForm, #registerForm, #forgotPasswordForm, #adminLoginForm, #moderatorLoginForm { 
+            margin-top: 20px; 
+        }
+        
+        #registerForm, #forgotPasswordForm, #adminLoginForm, #moderatorLoginForm { 
+            display: none; 
+        }
+
+        /* === PRINT STYLES === */
+        @media print {
+            .bg-pattern,
+            .notification-badge,
+            .notification-panel,
+            .btn,
+            .action-buttons,
+            .dashboard-footer,
+            .form-footer {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .login-card, .dashboard-wrapper {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notification Badge -->
+    <div class="notification-badge" id="notificationBadge" style="display: none;">0</div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h5 style="margin: 0; color: white;"><i class="fas fa-bell"></i> Notifications</h5>
+            <button id="closeNotifications" style="background: none; border: none; color: white; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-content" id="notificationContent">
+            <!-- Notifications will be added here -->
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="home">
+        <div class="login-wrapper">
+            <div class="login-card">
+                <!-- Security Badge -->
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Protected</span>
+                </div>
+
+                <!-- Header -->
+                <div class="logo-header">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h1 class="system-title">TECNO Pemasaran</h1>
+                    <p class="system-subtitle">Digital Pemasaran Platform</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="form-switch">
+                    <div class="form-group">
+                        <label class="form-label" for="loginUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="loginUsername" 
+                                   placeholder="Enter your username" required>
+                            <div class="input-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="loginPassword" 
+                                   placeholder="Enter your password" required>
+                            <div class="input-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    
+                    <div class="error-message" id="loginError">
+                        <i class="fas fa-exclamation-circle"></i> Invalid username or password
+                    </div>
+
+                    <a href="#" class="forgot-link" id="showForgotPasswordBtn">
+                        <i class="fas fa-question-circle"></i> Forgot Password?
+                    </a>
+                </form>
+
+                <!-- Register Button -->
+                <button id="showRegisterBtn" class="btn btn-secondary mt-4">
+                    <i class="fas fa-user-plus"></i> Create New Account
+                </button>
+
+                <!-- Admin Login Button -->
+                <button id="showAdminLoginBtn" class="btn btn-admin mt-3">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+
+                <!-- Moderator Login Button -->
+                <button id="showModeratorLoginBtn" class="btn btn-moderator mt-3">
+                    <i class="fas fa-user-cog"></i> Moderator Login
+                </button>
+
+                <!-- Registration Form -->
+                <form id="registerForm" class="form-switch">
+                    <div class="form-group">
+                        <label class="form-label" for="registerUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="registerUsername" 
+                                   placeholder="Choose a username" required>
+                            <div class="input-icon">
+                                <i class="fas fa-at"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="registerPassword" 
+                                   placeholder="Minimum 8 characters" required>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="registerEmail" 
+                                   placeholder="email@example.com" required>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerFullName">
+                            <i class="fas fa-id-card"></i> Full Name
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="registerFullName" 
+                                   placeholder="Your full name" required>
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerPhone">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <div class="input-group">
+                            <input type="tel" class="form-control" id="registerPhone" 
+                                   placeholder="08xxxxxxxxx" required>
+                            <div class="input-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-check"></i> Register Now
+                    </button>
+                    
+                    <div class="error-message" id="registerError">
+                        <i class="fas fa-exclamation-circle"></i> Registration error occurred
+                    </div>
+
+                    <button type="button" id="backToLoginBtn" class="btn btn-secondary mt-3">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                </form>
+
+                <!-- Admin Login Form -->
+                <form id="adminLoginForm" class="form-switch">
+                    <div class="form-group">
+                        <label class="form-label" for="adminUsername">
+                            <i class="fas fa-user-shield"></i> Admin Username
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="adminUsername" 
+                                   placeholder="Enter admin username" required>
+                            <div class="input-icon">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adminPassword">
+                            <i class="fas fa-lock"></i> Admin Password
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="adminPassword" 
+                                   placeholder="Enter admin password" required>
+                            <div class="input-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-admin">
+                        <i class="fas fa-sign-in-alt"></i> Admin Login
+                    </button>
+                    
+                    <div class="error-message" id="adminLoginError">
+                        <i class="fas fa-exclamation-circle"></i> Invalid admin credentials
+                    </div>
+
+                    <button type="button" id="backToLoginFromAdminBtn" class="btn btn-secondary mt-3">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                </form>
+
+                <!-- Moderator Login Form -->
+                <form id="moderatorLoginForm" class="form-switch">
+                    <div class="form-group">
+                        <label class="form-label" for="moderatorUsername">
+                            <i class="fas fa-user-cog"></i> Moderator Username
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="moderatorUsername" 
+                                   placeholder="Enter moderator username" required>
+                            <div class="input-icon">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="moderatorPassword">
+                            <i class="fas fa-lock"></i> Moderator Password
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="moderatorPassword" 
+                                   placeholder="Enter moderator password" required>
+                            <div class="input-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-moderator">
+                        <i class="fas fa-sign-in-alt"></i> Moderator Login
+                    </button>
+                    
+                    <div class="error-message" id="moderatorLoginError">
+                        <i class="fas fa-exclamation-circle"></i> Invalid moderator credentials
+                    </div>
+
+                    <button type="button" id="backToLoginFromModeratorBtn" class="btn btn-secondary mt-3">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                </form>
+
+                <!-- Forgot Password Form -->
+                <form id="forgotPasswordForm" class="form-switch">
+                    <div class="form-group">
+                        <label class="form-label" for="forgotUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="forgotUsername" 
+                                   placeholder="Enter your username" required>
+                            <div class="input-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-key"></i> Reset Password
+                    </button>
+
+                    <button type="button" id="backToLoginFromForgotBtn" class="btn btn-secondary mt-3">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                </form>
+
+                <!-- Footer -->
+                <div class="form-footer">
+                    <p>
+                        <i class="fas fa-shield-alt"></i> Securty Hard By Ryzzi Cyber
+                    </p>
+                    <p>
+                        © 2026 TECNO Pemasaran Apps. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="dashboard">
+        <div class="dashboard-wrapper">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-icon">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <h1 class="dashboard-title">Dashboard Upload</h1>
+                <p class="dashboard-subtitle">Upload dan distribusikan konten ke berbagai platform</p>
+            </div>
+
+            <!-- Upload Form -->
+            <form id="uploadForm" enctype="multipart/form-data" class="dashboard-form">
+                <div class="form-group">
+                    <label for="text" class="form-label">
+                        <i class="fas fa-comment-alt"></i> Teks Promosi
+                    </label>
+                    <textarea class="form-control" id="text" name="text" placeholder="Masukkan teks promosi Anda..."></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="photo" class="form-label">
+                                <i class="fas fa-image"></i> Foto
+                            </label>
+                            <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="video" class="form-label">
+                                <i class="fas fa-video"></i> Video
+                            </label>
+                            <input type="file" class="form-control" id="video" name="video" accept="video/*">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-shopping-bag"></i> Produk (Nama, Deskripsi, Harga)
+                    </label>
+                    <input type="text" class="form-control mb-3" placeholder="Nama Produk" name="productName">
+                    <textarea class="form-control mb-3" placeholder="Deskripsi Produk" name="productDesc"></textarea>
+                    <input type="number" class="form-control" placeholder="Harga (Rp)" name="productPrice">
+                </div>
+
+                <!-- Target Sites Section -->
+                <div class="targets-section">
+                    <h5><i class="fas fa-bullseye"></i> Pilih Target Situs</h5>
+                    <div class="targets-grid">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="all" name="targets" value="all">
+                            <label class="form-check-label" for="all">Semua</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="olx" name="targets" value="olx">
+                            <label class="form-check-label" for="olx">OLX</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="tokopedia" name="targets" value="tokopedia">
+                            <label class="form-check-label" for="tokopedia">Tokopedia</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="bukalapak" name="targets" value="bukalapak">
+                            <label class="form-check-label" for="bukalapak">Bukalapak</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="shopee" name="targets" value="shopee">
+                            <label class="form-check-label" for="shopee">Shopee</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="facebook" name="targets" value="facebook">
+                            <label class="form-check-label" for="facebook">Facebook</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="twitter" name="targets" value="twitter">
+                            <label class="form-check-label" for="twitter">Twitter/X</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-success btn-full">
+                        <i class="fas fa-paper-plane"></i> Upload & Kirim
+                    </button>
+                </div>
+            </form>
+
+            <!-- Preview Section -->
+            <div id="preview"></div>
+
+            <!-- Logout Button -->
+            <div class="action-buttons">
+                <button id="logoutBtn" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Dashboard Footer -->
+            <div class="dashboard-footer">
+                <p>
+                    <i class="fas fa-info-circle"></i> Konten akan didistribusikan secara otomatis ke platform yang dipilih
+                </p>
+                <p>
+                    © 2026 TECNO Pemasaran Apps. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard">
+        <div class="dashboard-wrapper admin-dashboard-wrapper">
+            <!-- Admin Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-icon admin-dashboard-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h1 class="dashboard-title">Admin Dashboard</h1>
+                <p class="dashboard-subtitle">Monitor dan kelola aktivitas pengguna</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsersAdmin">0</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalSharesAdmin">0</div>
+                        <div class="stat-label">Total Shares</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="todaySharesAdmin">0</div>
+                        <div class="stat-label">Shares Hari Ini</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="activeSessions">0</div>
+                        <div class="stat-label">Active Sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Activity History -->
+            <div class="admin-panel">
+                <h3><i class="fas fa-history"></i> User Activity History</h3>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Aktivitas</th>
+                                <th>Konten</th>
+                                <th>Target Situs</th>
+                                <th>Waktu</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- History will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Actions -->
+            <div class="admin-panel">
+                <h3><i class="fas fa-cogs"></i> Admin Actions</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="create-user-form">
+                            <h5><i class="fas fa-trash"></i> Delete User</h5>
+                            <div class="form-group">
+                                <label class="form-label" for="deleteUsername">
+                                    Username to Delete
+                                </label>
+                                <input type="text" class="form-control" id="deleteUsername" 
+                                       placeholder="Enter username to delete">
+                            </div>
+                            <button id="deleteUserBtn" class="btn btn-danger">
+                                <i class="fas fa-user-slash"></i> Delete User
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="create-user-form">
+                            <h5><i class="fas fa-sync-alt"></i> Force Refresh All Users</h5>
+                            <p style="color: var(--secondary); font-size: 0.9rem;">
+                                Aksi ini akan logout semua user yang sedang aktif (kecuali admin dan moderator)
+                            </p>
+                            <button id="forceRefreshAllBtn" class="btn btn-warning">
+                                <i class="fas fa-bolt"></i> Force Refresh All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Broadcast Message -->
+            <div class="admin-panel">
+                <h3><i class="fas fa-bullhorn"></i> Broadcast Message</h3>
+                <div class="message-form">
+                    <div class="form-group">
+                        <label class="form-label" for="broadcastMessage">
+                            <i class="fas fa-comment-alt"></i> Pesan
+                        </label>
+                        <textarea class="form-control" id="broadcastMessage" 
+                                  placeholder="Masukkan pesan untuk semua user..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-users"></i> Target
+                        </label>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="targetAll" checked>
+                                    <label class="form-check-label" for="targetAll">Semua User</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="targetRegular">
+                                    <label class="form-check-label" for="targetRegular">User Biasa</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="targetAdminMod">
+                                    <label class="form-check-label" for="targetAdminMod">Admin & Moderator</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="sendBroadcastBtn" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i> Kirim Broadcast
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Messages -->
+            <div class="admin-panel">
+                <h3><i class="fas fa-comments"></i> Recent Messages</h3>
+                <div id="recentMessages" style="max-height: 300px; overflow-y: auto; padding: 15px; background: white; border-radius: 10px; border: 2px solid var(--border-color);">
+                    <!-- Messages will be added here -->
+                </div>
+            </div>
+
+            <!-- Admin Actions -->
+            <div class="action-buttons">
+                <button id="adminLogoutBtn" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout Admin
+                </button>
+                <button id="refreshAdminDataBtn" class="btn btn-warning">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </div>
+
+            <!-- Admin Dashboard Footer -->
+            <div class="dashboard-footer">
+                <p>
+                    <i class="fas fa-eye"></i> Monitoring Panel - All Activities Logged
+                </p>
+                <p>
+                    © 2026 TECNO Pemasaran Apps. Admin Dashboard
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Moderator Dashboard -->
+    <div id="moderatorDashboard">
+        <div class="dashboard-wrapper moderator-dashboard-wrapper">
+            <!-- Moderator Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-icon moderator-dashboard-icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <h1 class="dashboard-title">Moderator Dashboard</h1>
+                <p class="dashboard-subtitle">Manajemen pengguna dan data registrasi</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number moderator-stat" id="totalUsers">0</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number moderator-stat" id="activeUsers">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number moderator-stat" id="todayReg">0</div>
+                        <div class="stat-label">Registrasi Hari Ini</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create New User Form -->
+            <div class="moderator-panel">
+                <h3><i class="fas fa-user-plus"></i> Create New User</h3>
+                <div class="create-user-form">
+                    <form id="moderatorCreateUserForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="newUsername">
+                                        <i class="fas fa-user"></i> Username
+                                    </label>
+                                    <input type="text" class="form-control" id="newUsername" 
+                                           placeholder="Enter username" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="newPassword">
+                                        <i class="fas fa-lock"></i> Password
+                                    </label>
+                                    <input type="text" class="form-control" id="newPassword" 
+                                           placeholder="Enter password" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="newEmail">
+                                        <i class="fas fa-envelope"></i> Email
+                                    </label>
+                                    <input type="email" class="form-control" id="newEmail" 
+                                           placeholder="email@example.com" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="newFullName">
+                                        <i class="fas fa-id-card"></i> Full Name
+                                    </label>
+                                    <input type="text" class="form-control" id="newFullName" 
+                                           placeholder="Full name" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="newPhone">
+                                        <i class="fas fa-phone"></i> Phone Number
+                                    </label>
+                                    <input type="tel" class="form-control" id="newPhone" 
+                                           placeholder="08xxxxxxxxx" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="userRole">
+                                        <i class="fas fa-user-tag"></i> Role
+                                    </label>
+                                    <select class="form-control" id="userRole" required>
+                                        <option value="user">User</option>
+                                        <option value="moderator">Moderator</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-user-plus"></i> Create User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Registered Users Table -->
+            <div class="moderator-panel">
+                <h3><i class="fas fa-users"></i> Registered Users</h3>
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Username</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Registered Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Moderator Actions -->
+            <div class="action-buttons">
+                <button id="moderatorLogoutBtn" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout Moderator
+                </button>
+                <button id="refreshUsersBtn" class="btn btn-warning">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </div>
+
+            <!-- Moderator Dashboard Footer -->
+            <div class="dashboard-footer">
+                <p>
+                    <i class="fas fa-shield-alt"></i> Moderator Panel - User Management Only
+                </p>
+                <p>
+                    © 2026 TECNO Pemasaran Apps. Moderator Dashboard
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // In-memory database untuk simulasi backend
+        const users = [];
+        const activityHistory = [];
+        const messages = [];
+        const activeSessions = new Set();
+        
+        const JWT_SECRET = 'secret_key_ryzzi';
+
+        // Default accounts
+        const ADMIN_ACCOUNT = {
+            username: 'admin',
+            hashedPassword: '',
+            email: 'admin@techno.com',
+            fullName: 'System Administrator',
+            phone: '081234567890',
+            role: 'admin',
+            registeredDate: new Date(),
+            lastActivity: new Date()
+        };
+
+        const MODERATOR_ACCOUNT = {
+            username: 'moderator',
+            hashedPassword: '',
+            email: 'moderator@techno.com',
+            fullName: 'System Moderator',
+            phone: '081298765432',
+            role: 'moderator',
+            registeredDate: new Date(),
+            lastActivity: new Date()
+        };
+
+        // Initialize default accounts
+        async function initAccounts() {
+            ADMIN_ACCOUNT.hashedPassword = await hashPassword('admin123');
+            MODERATOR_ACCOUNT.hashedPassword = await hashPassword('mod123');
+            
+            if (!users.find(u => u.username === 'admin')) {
+                users.push(ADMIN_ACCOUNT);
+            }
+            if (!users.find(u => u.username === 'moderator')) {
+                users.push(MODERATOR_ACCOUNT);
+            }
+        }
+
+        // Fungsi hash password
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password + JWT_SECRET);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Fungsi compare password
+        async function comparePassword(password, hashedPassword) {
+            const hashed = await hashPassword(password);
+            return hashed === hashedPassword;
+        }
+
+        // Fungsi generate JWT token
+        function generateToken(username, role = 'user') {
+            const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+            const payload = btoa(JSON.stringify({ 
+                username: username,
+                role: role,
+                exp: Date.now() + 3600000
+            }));
+            const signature = btoa(JWT_SECRET);
+            return `${header}.${payload}.${signature}`;
+        }
+
+        // Fungsi verify token
+        function verifyToken(token) {
+            try {
+                if (!token || token === 'null' || token === 'undefined') {
+                    return null;
+                }
+                
+                const parts = token.split('.');
+                if (parts.length !== 3) return null;
+                
+                const payload = JSON.parse(atob(parts[1]));
+                
+                if (payload.exp && payload.exp < Date.now()) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('userRole');
+                    localStorage.removeItem('username');
+                    activeSessions.delete(payload.username);
+                    return null;
+                }
+                
+                return payload;
+            } catch (error) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('username');
+                return null;
+            }
+        }
+
+        // Format date
+        function formatDate(date) {
+            return new Date(date).toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // Format time ago
+        function timeAgo(date) {
+            const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+            
+            let interval = Math.floor(seconds / 31536000);
+            if (interval > 1) return interval + " tahun lalu";
+            
+            interval = Math.floor(seconds / 2592000);
+            if (interval > 1) return interval + " bulan lalu";
+            
+            interval = Math.floor(seconds / 86400);
+            if (interval > 1) return interval + " hari lalu";
+            
+            interval = Math.floor(seconds / 3600);
+            if (interval > 1) return interval + " jam lalu";
+            
+            interval = Math.floor(seconds / 60);
+            if (interval > 1) return interval + " menit lalu";
+            
+            return "baru saja";
+        }
+
+        // Update admin stats
+        function updateAdminStats() {
+            const today = new Date().toDateString();
+            const todayShares = activityHistory.filter(activity => 
+                new Date(activity.timestamp).toDateString() === today
+            ).length;
+            
+            document.getElementById('totalUsersAdmin').textContent = users.length;
+            document.getElementById('totalSharesAdmin').textContent = activityHistory.length;
+            document.getElementById('todaySharesAdmin').textContent = todayShares;
+            document.getElementById('activeSessions').textContent = activeSessions.size;
+        }
+
+        // Update moderator stats
+        function updateModeratorStats() {
+            const today = new Date().toDateString();
+            const todayRegistrations = users.filter(user => 
+                new Date(user.registeredDate).toDateString() === today
+            ).length;
+            
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('activeUsers').textContent = users.filter(u => u.role === 'user').length;
+            document.getElementById('todayReg').textContent = todayRegistrations;
+        }
+
+        // Render history table untuk ADMIN
+        function renderHistoryTable() {
+            const tbody = document.getElementById('historyTableBody');
+            tbody.innerHTML = '';
+            
+            const sortedHistory = [...activityHistory].sort((a, b) => 
+                new Date(b.timestamp) - new Date(a.timestamp)
+            );
+            
+            sortedHistory.forEach((activity, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${activity.username}</td>
+                    <td><span class="badge bg-${activity.role === 'admin' ? 'admin' : activity.role === 'moderator' ? 'moderator' : 'primary'}">${activity.role}</span></td>
+                    <td>${activity.activity}</td>
+                    <td>${activity.content.length > 50 ? activity.content.substring(0, 50) + '...' : activity.content}</td>
+                    <td>${activity.targets ? activity.targets.join(', ') : '-'}</td>
+                    <td>${formatDate(activity.timestamp)}</td>
+                    <td>
+                        <button class="quick-login-btn" data-username="${activity.username}">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            document.querySelectorAll('.quick-login-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    quickLogin(username);
+                });
+            });
+        }
+
+        // Render recent messages untuk ADMIN
+        function renderRecentMessages() {
+            const container = document.getElementById('recentMessages');
+            container.innerHTML = '';
+            
+            const sortedMessages = [...messages].sort((a, b) => 
+                new Date(b.timestamp) - new Date(a.timestamp)
+            ).slice(0, 10);
+            
+            if (sortedMessages.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--secondary);">No messages yet</p>';
+                return;
+            }
+            
+            sortedMessages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-bubble' + (msg.sender === 'ADMIN' ? ' message-admin' : '');
+                
+                messageDiv.innerHTML = `
+                    <div class="message-username">${msg.sender}</div>
+                    <div>${msg.message}</div>
+                    <div class="notification-time">${timeAgo(msg.timestamp)} • To: ${msg.target}</div>
+                `;
+                
+                container.appendChild(messageDiv);
+            });
+        }
+
+        // Add notification
+        function addNotification(message, type = 'info') {
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            const notification = {
+                id: Date.now(),
+                message: message,
+                type: type,
+                timestamp: new Date(),
+                read: false
+            };
+            
+            notifications.unshift(notification);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            
+            updateNotificationBadge();
+            
+            if (document.getElementById('notificationPanel').style.display === 'block') {
+                renderNotifications();
+            }
+        }
+
+        // Update notification badge
+        function updateNotificationBadge() {
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            const unreadCount = notifications.filter(n => !n.read).length;
+            
+            const badge = document.getElementById('notificationBadge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Render notifications
+        function renderNotifications() {
+            const container = document.getElementById('notificationContent');
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            
+            container.innerHTML = '';
+            
+            if (notifications.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--secondary); padding: 20px;">No notifications</p>';
+                return;
+            }
+            
+            notifications.forEach(notification => {
+                const item = document.createElement('div');
+                item.className = 'notification-item';
+                item.style.opacity = notification.read ? '0.7' : '1';
+                item.style.fontWeight = notification.read ? 'normal' : 'bold';
+                
+                item.innerHTML = `
+                    <div>${notification.message}</div>
+                    <div class="notification-time">${timeAgo(notification.timestamp)}</div>
+                `;
+                
+                item.addEventListener('click', () => {
+                    const updatedNotifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+                    const index = updatedNotifications.findIndex(n => n.id === notification.id);
+                    if (index !== -1) {
+                        updatedNotifications[index].read = true;
+                        localStorage.setItem('notifications', JSON.stringify(updatedNotifications));
+                        updateNotificationBadge();
+                        renderNotifications();
+                    }
+                });
+                
+                container.appendChild(item);
+            });
+        }
+
+        // Broadcast message to all users
+        function broadcastMessage(message, targetType = 'all') {
+            messages.unshift({
+                sender: 'ADMIN',
+                message: message,
+                target: targetType === 'all' ? 'All Users' : 
+                       targetType === 'regular' ? 'Regular Users' : 'Admin & Moderator',
+                timestamp: new Date()
+            });
+            
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            const notification = {
+                id: Date.now(),
+                message: `📢 Broadcast from Admin: ${message}`,
+                type: 'broadcast',
+                timestamp: new Date(),
+                read: false
+            };
+            notifications.unshift(notification);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            
+            const currentUser = localStorage.getItem('username');
+            const currentRole = localStorage.getItem('userRole');
+            if (currentUser && currentRole !== 'admin') {
+                updateNotificationBadge();
+            }
+            
+            alert(`Broadcast message sent to ${targetType === 'all' ? 'all users' : targetType === 'regular' ? 'regular users' : 'admins & moderators'}!`);
+        }
+
+        // Force refresh all users
+        function forceRefreshAllUsers() {
+            const currentUser = localStorage.getItem('username');
+            const currentRole = localStorage.getItem('userRole');
+            
+            if (currentRole === 'admin') {
+                localStorage.setItem('forceLogout', Date.now().toString());
+                
+                activityHistory.unshift({
+                    username: currentUser,
+                    role: currentRole,
+                    activity: 'FORCE REFRESH',
+                    content: 'Force logout all regular users',
+                    targets: [],
+                    timestamp: new Date()
+                });
+                
+                alert('Force refresh command sent! All regular users will be logged out.');
+                updateAdminStats();
+                renderHistoryTable();
+            }
+        }
+
+        // Quick login function
+        function quickLogin(username) {
+            const currentRole = localStorage.getItem('userRole');
+            
+            if (currentRole !== 'admin') {
+                alert('Only admin can use quick login feature!');
+                return;
+            }
+            
+            const user = users.find(u => u.username === username);
+            if (user) {
+                const token = generateToken(username, user.role);
+                localStorage.setItem('token', token);
+                localStorage.setItem('userRole', user.role);
+                localStorage.setItem('username', username);
+                activeSessions.add(username);
+                
+                if (user.role === 'admin') {
+                    showAdminDashboard();
+                } else if (user.role === 'moderator') {
+                    showModeratorDashboard();
+                } else {
+                    showUserDashboard();
+                }
+            }
+        }
+
+        // Show admin dashboard
+        function showAdminDashboard() {
+            home.style.display = 'none';
+            dashboard.style.display = 'none';
+            adminDashboard.style.display = 'block';
+            moderatorDashboard.style.display = 'none';
+            updateAdminStats();
+            renderHistoryTable();
+            renderRecentMessages();
+            updateNotificationBadge();
+        }
+
+        // Show user dashboard
+        function showUserDashboard() {
+            home.style.display = 'none';
+            dashboard.style.display = 'block';
+            adminDashboard.style.display = 'none';
+            moderatorDashboard.style.display = 'none';
+            updateNotificationBadge();
+        }
+
+        // Show moderator dashboard
+        function showModeratorDashboard() {
+            home.style.display = 'none';
+            dashboard.style.display = 'none';
+            adminDashboard.style.display = 'none';
+            moderatorDashboard.style.display = 'block';
+            updateModeratorStats();
+            renderUsersTable();
+            updateNotificationBadge();
+        }
+
+        // Render users table untuk MODERATOR
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+            
+            users.forEach((user, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${user.username}</td>
+                    <td>${user.fullName}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td><span class="badge bg-${user.role === 'admin' ? 'admin' : user.role === 'moderator' ? 'moderator' : 'primary'}">${user.role}</span></td>
+                    <td>${formatDate(user.registeredDate)}</td>
+                    <td></td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Delete user function
+        function deleteUser(username) {
+            const currentRole = localStorage.getItem('userRole');
+            
+            if (currentRole !== 'admin') {
+                alert('Only admin can delete users!');
+                return;
+            }
+            
+            if (username === 'admin' || username === 'moderator') {
+                alert('Cannot delete system accounts!');
+                return;
+            }
+            
+            const index = users.findIndex(u => u.username === username);
+            if (index !== -1) {
+                users.splice(index, 1);
+                
+                activeSessions.delete(username);
+                
+                const currentUser = localStorage.getItem('username');
+                const currentRole = localStorage.getItem('userRole');
+                activityHistory.unshift({
+                    username: currentUser,
+                    role: currentRole,
+                    activity: 'DELETE USER',
+                    content: `Deleted user: ${username}`,
+                    targets: [],
+                    timestamp: new Date()
+                });
+                
+                alert(`User "${username}" has been deleted.`);
+                updateAdminStats();
+                updateModeratorStats();
+                renderHistoryTable();
+            }
+        }
+
+        // DOM Elements
+        const home = document.getElementById('home');
+        const dashboard = document.getElementById('dashboard');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const moderatorDashboard = document.getElementById('moderatorDashboard');
+        const loading = document.getElementById('loading');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const moderatorLoginForm = document.getElementById('moderatorLoginForm');
+        const showRegisterBtn = document.getElementById('showRegisterBtn');
+        const showAdminLoginBtn = document.getElementById('showAdminLoginBtn');
+        const showModeratorLoginBtn = document.getElementById('showModeratorLoginBtn');
+        const backToLoginBtn = document.getElementById('backToLoginBtn');
+        const backToLoginFromAdminBtn = document.getElementById('backToLoginFromAdminBtn');
+        const backToLoginFromModeratorBtn = document.getElementById('backToLoginFromModeratorBtn');
+        const showForgotPasswordBtn = document.getElementById('showForgotPasswordBtn');
+        const backToLoginFromForgotBtn = document.getElementById('backToLoginFromForgotBtn');
+        const loginError = document.getElementById('loginError');
+        const registerError = document.getElementById('registerError');
+        const adminLoginError = document.getElementById('adminLoginError');
+        const moderatorLoginError = document.getElementById('moderatorLoginError');
+        const moderatorCreateUserForm = document.getElementById('moderatorCreateUserForm');
+        const refreshUsersBtn = document.getElementById('refreshUsersBtn');
+        const deleteUserBtn = document.getElementById('deleteUserBtn');
+        const forceRefreshAllBtn = document.getElementById('forceRefreshAllBtn');
+        const sendBroadcastBtn = document.getElementById('sendBroadcastBtn');
+        const refreshAdminDataBtn = document.getElementById('refreshAdminDataBtn');
+        const notificationBadge = document.getElementById('notificationBadge');
+        const notificationPanel = document.getElementById('notificationPanel');
+        const closeNotifications = document.getElementById('closeNotifications');
+
+        // Initialize accounts on load
+        window.addEventListener('load', async function() {
+            await initAccounts();
+            
+            const token = localStorage.getItem('token');
+            const userRole = localStorage.getItem('userRole');
+            const username = localStorage.getItem('username');
+            
+            if (token && verifyToken(token)) {
+                const payload = verifyToken(token);
+                activeSessions.add(payload.username);
+                
+                if (payload.role === 'admin') {
+                    showAdminDashboard();
+                } else if (payload.role === 'moderator') {
+                    showModeratorDashboard();
+                } else {
+                    showUserDashboard();
+                }
+            } else {
+                home.style.display = 'block';
+                dashboard.style.display = 'none';
+                adminDashboard.style.display = 'none';
+                moderatorDashboard.style.display = 'none';
+            }
+            
+            // Check for force logout
+            const forceLogout = localStorage.getItem('forceLogout');
+            if (forceLogout) {
+                const userRole = localStorage.getItem('userRole');
+                if (userRole === 'user') {
+                    alert('System refresh initiated. Please login again.');
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('userRole');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('forceLogout');
+                    home.style.display = 'block';
+                    dashboard.style.display = 'none';
+                    adminDashboard.style.display = 'none';
+                    moderatorDashboard.style.display = 'none';
+                }
+            }
+            
+            updateNotificationBadge();
+            
+            // Detect touch device
+            if ('ontouchstart' in window || navigator.maxTouchPoints) {
+                document.body.classList.add('touch-device');
+            }
+        });
+
+        // Reset forms on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+        });
+
+        // Show admin login form
+        showAdminLoginBtn.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'block';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'none';
+            showAdminLoginBtn.style.display = 'none';
+            showModeratorLoginBtn.style.display = 'none';
+        });
+
+        // Show moderator login form
+        showModeratorLoginBtn.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'block';
+            showRegisterBtn.style.display = 'none';
+            showAdminLoginBtn.style.display = 'none';
+            showModeratorLoginBtn.style.display = 'none';
+        });
+
+        // Back to login from admin login
+        backToLoginFromAdminBtn.addEventListener('click', () => {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+        });
+
+        // Back to login from moderator login
+        backToLoginFromModeratorBtn.addEventListener('click', () => {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+        });
+
+        // Tampilkan form registrasi
+        showRegisterBtn.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'none';
+            showAdminLoginBtn.style.display = 'none';
+            showModeratorLoginBtn.style.display = 'none';
+        });
+
+        // Kembali ke login dari registrasi
+        backToLoginBtn.addEventListener('click', () => {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+        });
+
+        // Tampilkan form lupa password
+        showForgotPasswordBtn.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'block';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'none';
+            showAdminLoginBtn.style.display = 'none';
+            showModeratorLoginBtn.style.display = 'none';
+        });
+
+        // Kembali ke login dari lupa password
+        backToLoginFromForgotBtn.addEventListener('click', () => {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+        });
+
+        // Admin login form
+        adminLoginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            loading.style.display = 'block';
+            adminLoginError.style.display = 'none';
+            
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            
+            if (!username || !password) {
+                loading.style.display = 'none';
+                adminLoginError.textContent = 'Username dan password harus diisi!';
+                adminLoginError.style.display = 'block';
+                return;
+            }
+            
+            setTimeout(async () => {
+                try {
+                    const user = users.find(u => u.username === username && u.role === 'admin');
+                    
+                    if (!user) {
+                        loading.style.display = 'none';
+                        adminLoginError.textContent = 'Akses admin ditolak!';
+                        adminLoginError.style.display = 'block';
+                        return;
+                    }
+                    
+                    const match = await comparePassword(password, user.hashedPassword);
+                    
+                    if (match) {
+                        const token = generateToken(username, 'admin');
+                        localStorage.setItem('token', token);
+                        localStorage.setItem('userRole', 'admin');
+                        localStorage.setItem('username', username);
+                        activeSessions.add(username);
+                        loading.style.display = 'none';
+                        showAdminDashboard();
+                    } else {
+                        loading.style.display = 'none';
+                        adminLoginError.textContent = 'Username atau password salah!';
+                        adminLoginError.style.display = 'block';
+                    }
+                } catch (err) {
+                    loading.style.display = 'none';
+                    adminLoginError.textContent = 'Error: ' + err.message;
+                    adminLoginError.style.display = 'block';
+                }
+            }, 1000);
+        });
+
+        // Moderator login form
+        moderatorLoginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            loading.style.display = 'block';
+            moderatorLoginError.style.display = 'none';
+            
+            const username = document.getElementById('moderatorUsername').value.trim();
+            const password = document.getElementById('moderatorPassword').value.trim();
+            
+            if (!username || !password) {
+                loading.style.display = 'none';
+                moderatorLoginError.textContent = 'Username dan password harus diisi!';
+                moderatorLoginError.style.display = 'block';
+                return;
+            }
+            
+            setTimeout(async () => {
+                try {
+                    const user = users.find(u => u.username === username && u.role === 'moderator');
+                    
+                    if (!user) {
+                        loading.style.display = 'none';
+                        moderatorLoginError.textContent = 'Akses moderator ditolak!';
+                        moderatorLoginError.style.display = 'block';
+                        return;
+                    }
+                    
+                    const match = await comparePassword(password, user.hashedPassword);
+                    
+                    if (match) {
+                        const token = generateToken(username, 'moderator');
+                        localStorage.setItem('token', token);
+                        localStorage.setItem('userRole', 'moderator');
+                        localStorage.setItem('username', username);
+                        activeSessions.add(username);
+                        loading.style.display = 'none';
+                        showModeratorDashboard();
+                    } else {
+                        loading.style.display = 'none';
+                        moderatorLoginError.textContent = 'Username atau password salah!';
+                        moderatorLoginError.style.display = 'block';
+                    }
+                } catch (err) {
+                    loading.style.display = 'none';
+                    moderatorLoginError.textContent = 'Error: ' + err.message;
+                    moderatorLoginError.style.display = 'block';
+                }
+            }, 1000);
+        });
+
+        // Registrasi form
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            registerError.style.display = 'none';
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const email = document.getElementById('registerEmail').value;
+            const fullName = document.getElementById('registerFullName').value;
+            const phone = document.getElementById('registerPhone').value;
+            
+            if (!username || !password || !email || !fullName || !phone) {
+                registerError.textContent = 'Semua field wajib diisi!';
+                registerError.style.display = 'block';
+                return;
+            }
+            
+            if (users.find(user => user.username === username)) {
+                registerError.textContent = 'Username sudah terdaftar!';
+                registerError.style.display = 'block';
+                return;
+            }
+            
+            loading.style.display = 'block';
+            
+            setTimeout(async () => {
+                try {
+                    const hashedPassword = await hashPassword(password);
+                    
+                    users.push({ 
+                        username, 
+                        hashedPassword, 
+                        email, 
+                        fullName, 
+                        phone,
+                        role: 'user',
+                        registeredDate: new Date(),
+                        lastActivity: new Date()
+                    });
+                    
+                    loading.style.display = 'none';
+                    alert('Registrasi berhasil! Silakan login.');
+                    loginForm.style.display = 'block';
+                    registerForm.style.display = 'none';
+                    forgotPasswordForm.style.display = 'none';
+                    adminLoginForm.style.display = 'none';
+                    moderatorLoginForm.style.display = 'none';
+                    showRegisterBtn.style.display = 'block';
+                    showAdminLoginBtn.style.display = 'block';
+                    showModeratorLoginBtn.style.display = 'block';
+                    
+                    document.getElementById('registerUsername').value = '';
+                    document.getElementById('registerPassword').value = '';
+                    document.getElementById('registerEmail').value = '';
+                    document.getElementById('registerFullName').value = '';
+                    document.getElementById('registerPhone').value = '';
+                    
+                } catch (err) {
+                    loading.style.display = 'none';
+                    registerError.textContent = 'Error: ' + err.message;
+                    registerError.style.display = 'block';
+                }
+            }, 1000);
+        });
+
+        // Login form
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            loading.style.display = 'block';
+            loginError.style.display = 'none';
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!username || !password) {
+                loading.style.display = 'none';
+                loginError.textContent = 'Username dan password harus diisi!';
+                loginError.style.display = 'block';
+                return;
+            }
+            
+            setTimeout(async () => {
+                try {
+                    const user = users.find(u => u.username === username);
+                    
+                    if (!user) {
+                        loading.style.display = 'none';
+                        loginError.textContent = 'Username atau password salah!';
+                        loginError.style.display = 'block';
+                        return;
+                    }
+                    
+                    const match = await comparePassword(password, user.hashedPassword);
+                    
+                    if (match) {
+                        const token = generateToken(username, user.role);
+                        localStorage.setItem('token', token);
+                        localStorage.setItem('userRole', user.role);
+                        localStorage.setItem('username', username);
+                        activeSessions.add(username);
+                        loading.style.display = 'none';
+                        
+                        if (user.role === 'admin') {
+                            showAdminDashboard();
+                        } else if (user.role === 'moderator') {
+                            showModeratorDashboard();
+                        } else {
+                            showUserDashboard();
+                        }
+                    } else {
+                        loading.style.display = 'none';
+                        loginError.textContent = 'Username atau password salah!';
+                        loginError.style.display = 'block';
+                    }
+                } catch (err) {
+                    loading.style.display = 'none';
+                    loginError.textContent = 'Error: ' + err.message;
+                    loginError.style.display = 'block';
+                }
+            }, 1000);
+        });
+
+        // Lupa password form
+        forgotPasswordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            loading.style.display = 'block';
+            const username = document.getElementById('forgotUsername').value;
+            
+            setTimeout(async () => {
+                try {
+                    const userIndex = users.findIndex(u => u.username === username);
+                    
+                    if (userIndex === -1) {
+                        loading.style.display = 'none';
+                        alert('Username tidak ditemukan!');
+                        return;
+                    }
+                    
+                    const newPassword = Math.random().toString(36).slice(-8);
+                    const hashedPassword = await hashPassword(newPassword);
+                    
+                    users[userIndex].hashedPassword = hashedPassword;
+                    
+                    loading.style.display = 'none';
+                    alert(`Password baru Anda: ${newPassword}\n\nSilakan login dan ubah password segera!`);
+                    loginForm.style.display = 'block';
+                    registerForm.style.display = 'none';
+                    forgotPasswordForm.style.display = 'none';
+                    adminLoginForm.style.display = 'none';
+                    moderatorLoginForm.style.display = 'none';
+                    showRegisterBtn.style.display = 'block';
+                    showAdminLoginBtn.style.display = 'block';
+                    showModeratorLoginBtn.style.display = 'block';
+                    
+                    document.getElementById('forgotUsername').value = '';
+                    
+                } catch (err) {
+                    loading.style.display = 'none';
+                    alert('Error: ' + err.message);
+                }
+            }, 1000);
+        });
+
+        // Moderator create user form
+        moderatorCreateUserForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const email = document.getElementById('newEmail').value;
+            const fullName = document.getElementById('newFullName').value;
+            const phone = document.getElementById('newPhone').value;
+            const role = document.getElementById('userRole').value;
+            
+            if (!username || !password || !email || !fullName || !phone) {
+                alert('Semua field wajib diisi!');
+                return;
+            }
+            
+            if (users.find(user => user.username === username)) {
+                alert('Username sudah terdaftar!');
+                return;
+            }
+            
+            if (role === 'admin') {
+                alert('Moderator tidak bisa membuat akun admin!');
+                return;
+            }
+            
+            loading.style.display = 'block';
+            
+            setTimeout(async () => {
+                try {
+                    const hashedPassword = await hashPassword(password);
+                    
+                    users.push({ 
+                        username, 
+                        hashedPassword, 
+                        email, 
+                        fullName, 
+                        phone,
+                        role,
+                        registeredDate: new Date(),
+                        lastActivity: new Date()
+                    });
+                    
+                    loading.style.display = 'none';
+                    alert(`User ${username} berhasil dibuat dengan role ${role}!`);
+                    
+                    this.reset();
+                    
+                    updateModeratorStats();
+                    renderUsersTable();
+                    
+                } catch (err) {
+                    loading.style.display = 'none';
+                    alert('Error: ' + err.message);
+                }
+            }, 1000);
+        });
+
+        // Delete user button in admin panel
+        deleteUserBtn.addEventListener('click', function() {
+            const currentRole = localStorage.getItem('userRole');
+            if (currentRole !== 'admin') {
+                alert('Only admin can delete users!');
+                return;
+            }
+            
+            const username = document.getElementById('deleteUsername').value.trim();
+            if (!username) {
+                alert('Please enter a username!');
+                return;
+            }
+            
+            if (username === 'admin' || username === 'moderator') {
+                alert('Cannot delete system accounts!');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete user "${username}"?`)) {
+                deleteUser(username);
+                document.getElementById('deleteUsername').value = '';
+            }
+        });
+
+        // Force refresh all button
+        forceRefreshAllBtn.addEventListener('click', function() {
+            const currentRole = localStorage.getItem('userRole');
+            if (currentRole !== 'admin') {
+                alert('Only admin can force refresh all users!');
+                return;
+            }
+            
+            if (confirm('This will logout all regular users. Are you sure?')) {
+                forceRefreshAllUsers();
+            }
+        });
+
+        // Send broadcast message
+        sendBroadcastBtn.addEventListener('click', function() {
+            const currentRole = localStorage.getItem('userRole');
+            if (currentRole !== 'admin') {
+                alert('Only admin can send broadcast messages!');
+                return;
+            }
+            
+            const message = document.getElementById('broadcastMessage').value.trim();
+            if (!message) {
+                alert('Please enter a message!');
+                return;
+            }
+            
+            let targetType = 'all';
+            if (document.getElementById('targetRegular').checked && !document.getElementById('targetAdminMod').checked) {
+                targetType = 'regular';
+            } else if (document.getElementById('targetAdminMod').checked && !document.getElementById('targetRegular').checked) {
+                targetType = 'adminmod';
+            } else if (!document.getElementById('targetAll').checked) {
+                alert('Please select a target audience!');
+                return;
+            }
+            
+            broadcastMessage(message, targetType);
+            document.getElementById('broadcastMessage').value = '';
+            renderRecentMessages();
+        });
+
+        // Refresh buttons
+        refreshUsersBtn.addEventListener('click', function() {
+            updateModeratorStats();
+            renderUsersTable();
+            alert('Data berhasil diperbarui!');
+        });
+
+        refreshAdminDataBtn.addEventListener('click', function() {
+            updateAdminStats();
+            renderHistoryTable();
+            renderRecentMessages();
+            alert('Data admin berhasil diperbarui!');
+        });
+
+        // Notification badge click
+        notificationBadge.addEventListener('click', function() {
+            renderNotifications();
+            notificationPanel.style.display = 'block';
+            
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            notifications.forEach(n => n.read = true);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationBadge();
+        });
+
+        // Close notifications
+        closeNotifications.addEventListener('click', function() {
+            notificationPanel.style.display = 'none';
+        });
+
+        // Close notifications when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!notificationPanel.contains(event.target) && !notificationBadge.contains(event.target)) {
+                notificationPanel.style.display = 'none';
+            }
+        });
+
+        // Logout buttons
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            const username = localStorage.getItem('username');
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('username');
+            activeSessions.delete(username);
+            
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+            
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('registerUsername').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerFullName').value = '';
+            document.getElementById('registerPhone').value = '';
+            document.getElementById('forgotUsername').value = '';
+            
+            home.style.display = 'block';
+            dashboard.style.display = 'none';
+            adminDashboard.style.display = 'none';
+            moderatorDashboard.style.display = 'none';
+            
+            document.getElementById('preview').innerHTML = '';
+        });
+
+        document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+            const username = localStorage.getItem('username');
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('username');
+            activeSessions.delete(username);
+            
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+            
+            home.style.display = 'block';
+            dashboard.style.display = 'none';
+            adminDashboard.style.display = 'none';
+            moderatorDashboard.style.display = 'none';
+        });
+
+        document.getElementById('moderatorLogoutBtn').addEventListener('click', () => {
+            const username = localStorage.getItem('username');
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('username');
+            activeSessions.delete(username);
+            
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            forgotPasswordForm.style.display = 'none';
+            adminLoginForm.style.display = 'none';
+            moderatorLoginForm.style.display = 'none';
+            showRegisterBtn.style.display = 'block';
+            showAdminLoginBtn.style.display = 'block';
+            showModeratorLoginBtn.style.display = 'block';
+            
+            home.style.display = 'block';
+            dashboard.style.display = 'none';
+            adminDashboard.style.display = 'none';
+            moderatorDashboard.style.display = 'none';
+        });
+
+        // Upload form
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const token = localStorage.getItem('token');
+            const username = localStorage.getItem('username');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (!token || !verifyToken(token)) {
+                alert('Sesi telah berakhir. Silakan login kembali.');
+                localStorage.removeItem('token');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('username');
+                home.style.display = 'block';
+                dashboard.style.display = 'none';
+                adminDashboard.style.display = 'none';
+                moderatorDashboard.style.display = 'none';
+                return;
+            }
+            
+            loading.style.display = 'block';
+            
+            const text = document.getElementById('text').value;
+            const photo = document.getElementById('photo').files[0];
+            const video = document.getElementById('video').files[0];
+            const productName = this.querySelector('[name="productName"]').value;
+            const productDesc = this.querySelector('[name="productDesc"]').value;
+            const productPrice = this.querySelector('[name="productPrice"]').value;
+            
+            const targetCheckboxes = this.querySelectorAll('input[name="targets"]:checked');
+            const targets = Array.from(targetCheckboxes).map(cb => cb.value);
+            
+            const content = `Teks: ${text ? text.substring(0, 50) + '...' : 'N/A'} | Produk: ${productName || 'N/A'} | Harga: ${productPrice || '0'}`;
+            
+            setTimeout(() => {
+                loading.style.display = 'none';
+                
+                activityHistory.unshift({
+                    username: username,
+                    role: userRole,
+                    activity: 'UPLOAD CONTENT',
+                    content: content,
+                    targets: targets,
+                    timestamp: new Date()
+                });
+                
+                const user = users.find(u => u.username === username);
+                if (user) {
+                    user.lastActivity = new Date();
+                }
+                
+                alert('Konten berhasil diupload dan didistribusikan ke situs target!');
+                
+                const preview = document.getElementById('preview');
+                preview.innerHTML = `
+                    <h4>Preview Konten:</h4>
+                    <p><strong>Teks Promosi:</strong> ${text || '(tidak ada)'}</p>
+                    <p><strong>Produk:</strong> ${productName || '(tidak ada)'}</p>
+                    <p><strong>Deskripsi:</strong> ${productDesc || '(tidak ada)'}</p>
+                    <p><strong>Harga:</strong> Rp ${productPrice || '0'}</p>
+                    <p><strong>Situs Target:</strong> ${targets.length > 0 ? targets.join(', ') : '(tidak ada)'}</p>
+                `;
+                
+                if (photo) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML += `<p><strong>Foto:</strong></p><img src="${e.target.result}" width="200" style="border-radius: 10px; margin-top: 10px;">`;
+                    };
+                    reader.readAsDataURL(photo);
+                }
+                
+                if (video) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML += `<p><strong>Video:</strong></p><video src="${e.target.result}" width="200" controls style="border-radius: 10px; margin-top: 10px;"></video>`;
+                    };
+                    reader.readAsDataURL(video);
+                }
+                
+                this.reset();
+                
+            }, 2000);
+        });
+
+        // Handle "Semua" checkbox in upload form
+        document.getElementById('all').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('input[name="targets"]');
+            checkboxes.forEach(cb => {
+                if (cb.value !== 'all') {
+                    cb.checked = this.checked;
+                }
+            });
+        });
+
+        // Handle individual checkboxes in upload form
+        document.querySelectorAll('input[name="targets"]').forEach(cb => {
+            if (cb.value !== 'all') {
+                cb.addEventListener('change', function() {
+                    const allCheckbox = document.getElementById('all');
+                    const otherCheckboxes = document.querySelectorAll('input[name="targets"]:not([value="all"])');
+                    const allChecked = Array.from(otherCheckboxes).every(c => c.checked);
+                    allCheckbox.checked = allChecked;
+                });
+            }
+        });
+
+        // Handle broadcast target checkboxes
+        document.getElementById('targetAll').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('targetRegular').checked = false;
+                document.getElementById('targetAdminMod').checked = false;
+            }
+        });
+
+        document.getElementById('targetRegular').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('targetAll').checked = false;
+                document.getElementById('targetAdminMod').checked = false;
+            }
+        });
+
+        document.getElementById('targetAdminMod').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('targetAll').checked = false;
+                document.getElementById('targetRegular').checked = false;
+            }
+        });
+    </script>
+</body>
+</html>
